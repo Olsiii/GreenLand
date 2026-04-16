@@ -1,0 +1,293 @@
+/* ─── BASE ──────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+/* ─── HERO (landing) ───────────────────────────────────────── */
+.hero-landing {
+  position: relative;
+  min-height: min(85vh, 720px);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-landing__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-landing__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.hero-landing__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-landing__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  color: #fff;
+}
+.hero-landing__logo-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.hero-landing__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-icon-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+.hero-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-landing__center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--container-pad) var(--space-16);
+}
+
+.hero-landing__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.hero-landing__brand-icon {
+  width: clamp(48px, 10vw, 72px);
+  height: clamp(48px, 10vw, 72px);
+  color: var(--color-teal);
+}
+.hero-landing__brand-text {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.hero-landing__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: var(--fw-semi);
+  margin-bottom: var(--space-3);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-landing__sub {
+  font-size: clamp(0.95rem, 2vw, 1.125rem);
+  font-weight: var(--fw-normal);
+  opacity: 0.95;
+  max-width: 520px;
+  line-height: 1.6;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.section__sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}
+
+.hero-landing__cart {
+  position: relative;
+}
+.hero-landing__cart .cart-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  background: var(--color-teal);
+  color: #fff;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: scale(0);
+  transition: transform var(--transition-base);
+}
+.hero-landing__cart .cart-count.visible {
+  transform: scale(1);
+}
+
+/* ─── CATEGORIES + DEAL ───────────────────────────────────── */
+.section--filters {
+  padding: var(--space-8) 0 var(--space-4);
+  background: var(--color-bg);
+}
+
+.deal-heading {
+  margin-top: var(--space-8);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  text-align: left;
+}
+.deal-heading__accent {
+  color: var(--color-teal);
+}
+
+/* ─── SECTIONS ─────────────────────────────────────────────── */
+.section {
+  padding: clamp(1.5rem, 4vw, 3rem) 0;
+}
+.section--products {
+  background: var(--color-bg);
+  padding-bottom: var(--space-12);
+}
+
+.products-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.show-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-10) 0 var(--space-4);
+}
+
+.btn-show-more {
+  padding: 0.75rem 2.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semi);
+  color: var(--color-teal);
+  background: var(--color-surface);
+  border: 2px solid var(--color-teal);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.btn-show-more:hover {
+  background: var(--color-teal);
+  color: #fff;
+}
+
+/* ─── FOOTER ───────────────────────────────────────────────── */
+.footer {
+  background: var(--color-footer);
+  color: rgba(255, 255, 255, 0.92);
+  padding: var(--space-8) 0;
+  margin-top: auto;
+}
+
+.footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.footer__copy {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer__social-link {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.footer__social-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+.footer__social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--text-sm);
+}
+.footer__legal a {
+  color: rgba(255, 255, 255, 0.92);
+  transition: opacity var(--transition-fast);
+}
+.footer__legal a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}

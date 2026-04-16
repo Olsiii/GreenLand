@@ -1,0 +1,88 @@
+:root {
+  /* ── Brand (reference design) ───────────────────────────── */
+  --color-teal:           #55ad9b;
+  --color-teal-dark:      #3d8b7c;
+  --color-forest:         #3a8d71;
+  --color-footer:         #004d3d;
+  --color-checkout-panel: #55ad9b;
+
+  --color-primary:        var(--color-teal);
+  --color-primary-dark:   var(--color-teal-dark);
+  --color-primary-light:  rgba(85, 173, 155, 0.12);
+  --color-accent:         var(--color-teal);
+  --color-accent-2:       #f4faf8;
+
+  --color-bg:             #ffffff;
+  --color-surface:        #ffffff;
+  --color-surface-2:      #f4f4f4;
+  --color-card:           #f0f0f0;
+
+  --color-text:           #1a1a1a;
+  --color-text-muted:     #6b6b6b;
+  --color-text-light:     #9a9a9a;
+
+  --color-border:         #e0e0e0;
+  --color-border-light:   #ececec;
+
+  --color-error:          #c62828;
+  --color-error-bg:       #ffebee;
+  --color-success:        #2e7d4a;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   1.875rem;
+  --text-4xl:   2.25rem;
+  --text-5xl:   3rem;
+
+  --fw-light:   300;
+  --fw-normal:  400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-black:   800;
+
+  /* ── Spacing ────────────────────────────────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ── Borders & Radius ───────────────────────────────────── */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg:  0 12px 32px rgba(0,0,0,0.1);
+  --shadow-xl:  0 24px 48px rgba(0,0,0,0.12);
+
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+
+  --header-h: 0px;
+  --sidebar-w: 420px;
+}

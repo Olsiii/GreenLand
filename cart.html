@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping cart — Green Land</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cart-page" data-page="cart">
+
+  <main class="cart-page__main">
+    <a href="index.html" class="cart-back">&lt; Shopping Continue</a>
+
+    <h1 class="cart-page__title">Shopping cart</h1>
+    <p class="cart-page__subtitle" id="cartPageCount">You have 0 items in your cart</p>
+
+    <div class="cart-page__layout">
+      <div>
+        <div id="cartPageEmpty" class="cart-page__empty" style="display:none">
+          <p>Your cart is empty. <a href="index.html">Browse products</a></p>
+        </div>
+        <div id="cartPageList" class="cart-page__list"></div>
+      </div>
+
+      <aside class="cart-details">
+        <h2 class="cart-details__title">Card Details</h2>
+        <div class="cart-details__label">Card type</div>
+        <div class="cart-details__cards">
+          <span class="card-logo card-logo--mc" aria-label="Mastercard">
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <rect x="0" y="0" width="64" height="40" rx="10" fill="rgba(255,255,255,0.18)"></rect>
+              <circle cx="28" cy="20" r="10" fill="#EB001B"></circle>
+              <circle cx="36" cy="20" r="10" fill="#F79E1B" fill-opacity="0.95"></circle>
+              <text x="32" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" font-family="Inter, system-ui, sans-serif">MasterCard</text>
+            </svg>
+          </span>
+          <span class="card-logo card-logo--visa" aria-label="VISA">
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <rect x="0" y="0" width="64" height="40" rx="10" fill="rgba(255,255,255,0.18)"></rect>
+              <text x="32" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#0b3a82" font-family="Inter, system-ui, sans-serif" font-style="italic">VISA</text>
+              <path d="M14 30c8-4 20-5 36-2" stroke="#F79E1B" stroke-width="3" stroke-linecap="round" fill="none"></path>
+            </svg>
+          </span>
+          <span class="card-logo card-logo--rupay" aria-label="RuPay">
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <rect x="0" y="0" width="64" height="40" rx="10" fill="rgba(255,255,255,0.18)"></rect>
+              <text x="30" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a" font-family="Inter, system-ui, sans-serif" font-style="italic">RuPay</text>
+              <path d="M44 18l6 6-6 6" fill="none" stroke="#E24E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="cart-details__see-all">See all</span>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label for="cardName">Name on card</label>
+            <input type="text" id="cardName" name="cardName" placeholder="Name" autocomplete="cc-name" />
+            <span class="field-error" id="cardNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="1111 2222 3333 4444" inputmode="numeric" autocomplete="cc-number" />
+            <span class="field-error" id="cardNumberError"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expiry">Expiration date</label>
+              <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp" />
+              <span class="field-error" id="expiryError"></span>
+            </div>
+            <div class="form-group">
+              <label for="cvv">CVV</label>
+              <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" autocomplete="cc-csc" />
+              <span class="field-error" id="cvvError"></span>
+            </div>
+          </div>
+
+          <div class="cart-details__summary">
+            <div class="cart-details__summary-row">
+              <span>Subtotal</span>
+              <span id="cartPageSubtotal">$0</span>
+            </div>
+            <div class="cart-details__summary-row">
+              <span>Shipping</span>
+              <span id="cartPageShipping">$0</span>
+            </div>
+            <div class="cart-details__summary-row cart-details__summary-row--total">
+              <span>Total (Tax incl.)</span>
+              <span id="cartPageTotal">$0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-checkout-bar" id="btnCheckoutBar">
+            <span class="btn-checkout-bar__amount" id="btnCheckoutAmount">$0</span>
+            <span>Checkout →</span>
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="successOverlay" style="display:none"></div>
+  <div class="modal cart-success-modal" id="successModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="successMsg">
+    <p id="successMsg">Order has been paid successfully</p>
+    <div class="cart-success-modal__check" aria-hidden="true">✓</div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
